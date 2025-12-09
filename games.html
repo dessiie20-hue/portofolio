@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gunting Batu Kertas</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #3244e6, #9face6);
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .game-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 26px;
+      color: #333;
+    }
+
+    .choices {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+    }
+
+    .choice {
+      background: #f1f1f1;
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 30px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .choice:hover {
+      background: #0077cc;
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .result {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .scoreboard {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #444;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>✂️ Gunting Batu Kertas 🪨📄</h1>
+    <p>Pilih salah satu untuk melawan komputer:</p>
+
+    <div class="choices">
+      <div class="choice" onclick="playGame('gunting')">✂️</div>
+      <div class="choice" onclick="playGame('batu')">🪨</div>
+      <div class="choice" onclick="playGame('kertas')">📄</div>
+    </div>
+
+    <div class="result" id="result">Siap main!</div>
+    <div class="scoreboard">
+      Skor Kamu: <span id="playerScore">0</span> | Skor Komputer: <span id="computerScore">0</span>
+    </div>
+  </div>
+
+  <script>
+    let playerScore = 0;
+    let computerScore = 0;
+
+    function playGame(playerChoice) {
+      const choices = ['gunting', 'batu', 'kertas'];
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+      let resultText = '';
+      if (playerChoice === computerChoice) {
+        resultText = `🤝 Seri! Kamu dan Komputer pilih ${playerChoice}`;
+      } else if (
+        (playerChoice === 'gunting' && computerChoice === 'kertas') ||
+        (playerChoice === 'batu' && computerChoice === 'gunting') ||
+        (playerChoice === 'kertas' && computerChoice === 'batu')
+      ) {
+        playerScore++;
+        resultText = `🎉 Kamu Menang! ${playerChoice} mengalahkan ${computerChoice}`;
+      } else {
+        computerScore++;
+        resultText = `💀 Kamu Kalah! ${computerChoice} mengalahkan ${playerChoice}`;
+      }
+
+      document.getElementById('result').textContent = resultText;
+      document.getElementById('playerScore').textContent = playerScore;
+      document.getElementById('computerScore').textContent = computerScore;
+    }
+  </script>
+</body>
+</html>
